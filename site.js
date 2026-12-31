@@ -27,6 +27,7 @@ function show(n){
   put('psalm',PSALMS[cur-1]);if($('psalm'))$('psalm').href=bible(PSALMS[cur-1]);
   put('scrnote',sun?"Today's Gospel. Worship with your church family.":'Read it in your Bible, or tap to open it in the ESV.');
   put('ct',(sun&&cur<70?'':'Small Catechism: ')+d[1]);put('cq',d[2]);put('ca',d[3]||'');
+  if($('src')){const f=SOURCE(cur);$('src').href=f.url;$('src').textContent='Read '+f.name+' in full';$('from').hidden=(sun&&cur<70)||cur===41} // review days are prompts, not catechism text
   if($('walk')){
     const p=$('walk'),L=p.getTotalLength(),k=(cur-1)/69,q=p.getPointAtLength(L*k);
     p.style.strokeDasharray=L*k+' '+L*2;p.style.visibility=k?'':'hidden';
