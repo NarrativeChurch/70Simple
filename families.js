@@ -1,5 +1,6 @@
 /* 70 Days, For Families: Read, Pray, Sing on Mondays, Wednesdays and Fridays, plus Easter Sunday.
    FAMILY has one entry per week: the song, then [Scripture, question, prayer] for Mon, Wed and Fri.
+   ACT has something to do with each day's story, in the same order, Easter last. MOVE has each week's song motions.
    Every song here was published before 1929, so its words may be printed. */
 const FAMILY=[
 {song:["Jesus Loves Me",["Jesus loves me! This I know,","For the Bible tells me so.","Little ones to Him belong;","They are weak, but He is strong.","Yes, Jesus loves me! Yes, Jesus loves me!","Yes, Jesus loves me! The Bible tells me so."]],days:[
@@ -43,23 +44,94 @@ const FAMILY=[
  ["Mark 14:32–36","What did Jesus do when He was sad?",["Dear Jesus,","You prayed when You were sad.","We can pray to You too.","Amen."]],
  ["Luke 23:33–46","What did Jesus say about the people who hurt Him?",["Dear Jesus,","You died on the cross","because You love us.","Amen."]]]}
 ];
+const ACT=[
+ "Give your family a hug. Then say, “I love God with all my heart!” and put your hands on your heart.",
+ "Make a joyful noise! Everyone shout “Thank You, God!” as loud as you can.",
+ "Sit on the floor like Mary did. Be still and quiet while someone counts to ten.",
+ "Pretend you're searching the whole house for Jesus. Then find Him in the temple!",
+ "One person pretends to be hurt. Someone else comes over to help them up.",
+ "Go around the room and say one kind thing to each person.",
+ "Stand on your tiptoes like Zacchaeus and try to see Jesus. Then come down when He calls!",
+ "Whisper something sweet in someone's ear, sweet like honey.",
+ "Count ten things in this room you're thankful for. Go fast!",
+ "Move like your favorite animal. Can everyone guess what it is?",
+ "Stretch up as tall as you can. Then get down low, the way Jesus came down for us.",
+ "Take a big, slow breath in. Blow it out softly. Say, “Jesus gives me peace.”",
+ "Hold out your hands, open and empty. Then name one thing to ask God for.",
+ "March around the room and call out, “God is great!”",
+ "Flap your wings and fly around like a bird God takes care of.",
+ "Try to count to seventy together. That's a lot of forgiving!",
+ "One person is the shepherd. Everyone else, follow like sheep. Baa!",
+ "Curl up small like you're asleep. God is awake, and He is watching over you.",
+ "Get a little water on your fingers and feel it. Remember the day Jesus was baptized.",
+ "Point up, down and all around. Jesus is with you everywhere!",
+ "Put on a coat or a big shirt. In Baptism, we put on Christ!",
+ "Hide something small and call it your sheep. Find it, then cheer!",
+ "Someone goes to the door. When they come back in, run and hug them.",
+ "Lie down flat like the man on the mat. Then hop up and walk!",
+ "Pass a snack around so everyone gets some. Is there any left over?",
+ "Hold a piece of bread together and say, “Thank You, Jesus.”",
+ "Wave your arms like palm branches and shout, “Hosanna!”",
+ "Help take off someone's shoes, or bring them something they need.",
+ "Kneel down together and be very quiet, like Jesus in the garden.",
+ "Stretch your arms out wide like the cross. Whisper, “Jesus loves me this much.”",
+ "Jump up and shout, “He is risen!” Everyone answers, “He is risen indeed!”"
+];
+const MOVE=[
+ "Clap your hands every time you sing “Yes!”",
+ "Hold out your open hands like you're giving God a present.",
+ "Point up high, then down low, then up high again.",
+ "Put your hands behind your ears and listen for the music.",
+ "Link arms with the person next to you and sway.",
+ "Walk in a line behind one leader, like sheep.",
+ "Stand up as tall as you can and hold up three fingers.",
+ "Cover your eyes, then open them wide on “now I see!”",
+ "March in a parade and wave your hands like palm branches.",
+ "Sing it slowly and softly, holding hands."
+];
 const EASTER={song:["Jesus Christ Is Risen Today",["Jesus Christ is risen today, Alleluia!","Our triumphant holy day, Alleluia!","Who did once upon the cross, Alleluia!","Suffer to redeem our loss. Alleluia!"]],day:["Matthew 28:1–10","What did the angel say?",["Dear Jesus,","You are alive!","Alleluia!","Amen."]]};
 {
-const $=i=>document.getElementById(i),NAMES=['Mon','Wed','Fri'];
+const $=i=>document.getElementById(i),KEY='70days-family';
 const list=[];FAMILY.forEach((f,w)=>f.days.forEach((d,i)=>list.push({n:w*7+1+i*2,w,d,song:f.song})));
 list.push({n:70,w:9,d:EASTER.day,song:EASTER.song});
 const bible=r=>'https://www.biblegateway.com/passage/?version=ESV&search='+encodeURIComponent(r.replace(/–/g,'-'));
 // Today's page, or the next one coming up on the days between.
 const next=()=>list.find(x=>x.n>=SITE.real())||list[list.length-1];
-$('flist').innerHTML=WEEKS.map((name,w)=>`<div class="fw"><p><span>Week ${w+1}</span> ${name}</p><div>${list.filter(x=>x.w===w).map(x=>`<a href="#day-${x.n}" data-n="${x.n}">${x.n===70?'Easter':NAMES[(x.n-1)%7/2]} <small>${SITE.fmt(SITE.dateOf(x.n),{month:'short',day:'numeric'})}</small></a>`).join('')}</div></div>`).join('');
+list.forEach((x,i)=>{x.act=ACT[i];x.move=x.n===70?'Jump every time you sing “Alleluia!”':MOVE[x.w]});
+// Stars are kept only on this device.
+let stars={};try{stars=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>';
+const say=x=>SITE.fmt(SITE.dateOf(x.n),{weekday:'long',month:'long',day:'numeric'});
+$('trail').insertAdjacentHTML('beforeend',list.map(x=>`<a href="#day-${x.n}" data-n="${x.n}"${x.n===70?' class="easter"':''}>${x.n===70?'Easter':`<small>${SITE.fmt(SITE.dateOf(x.n),{month:'short'})}</small>${SITE.dateOf(x.n).getDate()}`}${STAR}</a>`).join(''));
+// Lay the stones out back and forth, like a board game.
+function lay(){
+  const t=$('trail'),W=t.clientWidth,size=W<460?58:66,cols=Math.max(4,Math.min(8,Math.floor(W/(size+22)))),gap=(W-size)/(cols-1),row=size+30,pts=[];
+  [...t.querySelectorAll('a')].forEach((a,i)=>{const r=Math.floor(i/cols),c=i%cols,x=(r%2?cols-1-c:c)*gap,y=r*row+(c%2?12:0)+6;a.style.cssText=`left:${x}px;top:${y}px;width:${size}px;height:${size}px`;pts.push([x+size/2,y+size/2])});
+  t.style.height=Math.ceil(list.length/cols)*row+24+'px';$('road').setAttribute('points',pts.join(' '));
+}
+new ResizeObserver(lay).observe($('trail'));
+let now=null;
 function draw(){
   const m=/^#day-(\d+)$/.exec(location.hash),up=next(),x=m&&list.find(y=>y.n>=+m[1])||up;
   $('fdate').textContent=SITE.fmt(SITE.dateOf(x.n),{weekday:'long',month:'long',day:'numeric'})+({24:' · Ash Wednesday',68:' · Good Friday',70:' · Easter Sunday'}[x.n]||'');
-  $('fback').hidden=x===up;
+  $('fback').hidden=x===up;now=x;$('fact').textContent=x.act;$('fmove').textContent=x.move;
   $('fref').textContent=x.d[0];$('fref').href=bible(x.d[0]);$('fask').textContent=x.d[1];
   const lines=(el,a)=>{el.replaceChildren(...a.map(t=>Object.assign(document.createElement('span'),{textContent:t})))};
   lines($('fpray'),x.d[2]);$('fsong').textContent=x.song[0];lines($('fwords'),x.song[1]);
-  document.querySelectorAll('#flist a').forEach(a=>+a.dataset.n===x.n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  const got=!!stars[x.n],early=x.n>SITE.real(),n=list.filter(y=>stars[y.n]).length;
+  $('done').disabled=early;$('done').setAttribute('aria-pressed',got);$('donetext').textContent=got?'We did it!':'We read, prayed and sang!';
+  $('starnote').textContent=early?`Come back ${say(x)} to add your star.`:got?'Your star is on the trail. Tap again to take it off.':'Tap to put a star on your trail.';
+  $('count').textContent=n?`You have ${n} ${n===1?'star':'stars'}!`:'Your first star goes here soon!';
+  document.querySelectorAll('#trail a').forEach((a,i)=>{const y=list[i],s=!!stars[y.n];a.classList.toggle('star',s);a.setAttribute('aria-label',say(y)+(s?', star':''));y===x?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+}
+$('done').onclick=()=>{
+  if(stars[now.n])delete stars[now.n];else{stars[now.n]=1;party()}
+  try{localStorage.setItem(KEY,JSON.stringify(stars))}catch(e){}
+  draw();
+};
+function party(){
+  const p=$('party');p.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${Math.round(Math.random()*340-170)}px;--y:${-Math.round(70+Math.random()*150)}px;--r:${Math.round(Math.random()*720)}deg;background:${['#ffc928','#ff6f59','#35b56a','#2f9be0','#9a5bd6'][i%5]}"></i>`).join('');
+  setTimeout(()=>p.replaceChildren(),1500);
 }
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});

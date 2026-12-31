@@ -7,7 +7,7 @@ There is no build step. Edit a file, commit, and GitHub Pages updates the site.
 - `index.html`: home, with the picture and "Why 70 days?"
 - `today.html`: the day's prayers, Scripture, catechism and check-offs. `today.html#day-24` opens any day.
 - `weeks.html`, `fast.html`, `progress.html`: all 70 days, the fast, and progress with sign-in
-- `families.html`, `families.js`: For Families, with Read, Pray, Sing for each Monday, Wednesday and Friday, plus Easter Sunday
+- `families.html`, `families.js`: For Families, with Read, Pray, Sing for each Monday, Wednesday and Friday, plus Easter Sunday. It has its own bright colors, activities and a star trail saved on each device
 - `days.js`: the week titles and all 70 days (Scripture, catechism title, words to learn, the rest of the text), plus the evening Psalms
 - `site.css`: colors and styles for every page
 - `site.js`: dates, the day's readings and the picture
