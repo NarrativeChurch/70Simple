@@ -11,7 +11,7 @@ There is no build step. Edit a file, commit, and GitHub Pages updates the site.
 
 ## Address
 
-Hosted at https://narrativechurch.github.io/70simple/, with www.narrative.church/70simple forwarding to it. If the hosted address changes, update `og:url`, `og:image` and `twitter:image` near the top of `index.html`.
+Hosted at https://narrativechurch.github.io/70Simple/, with www.narrative.church/70simple forwarding to it. If the hosted address changes, update `og:url`, `og:image` and `twitter:image` near the top of `index.html`.
 
 ## Credits
 
