@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="70 Days, Narrative Church. A path climbs a hill to a cross as the sun rises.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://narrativechurch.github.io/70Simple/share.png">
-<meta name="claude:search" content="A church devotional website that opens to today's page in a 70-day walk to Easter. Each day has morning prayer, a short Scripture reading, a piece of Luther's Small Catechism, a 10:02 prayer and evening prayer. Visitors can browse all ten weeks and write down one thing to fast from. Off-white sand with slate and ember accents, set in Montserrat. Like a Lent devotional or daily reading plan.">
+<meta name="claude:search" content="A church devotional website that opens to today's page in a 70-day walk to Easter. Each day has morning prayer, a short Scripture reading, a piece of Luther's Small Catechism, a 10:02 prayer and evening prayer. Visitors browse ten weeks, choose one fast, check off prayers and can sign in to track progress. Off-white sand with slate and ember accents, set in Montserrat. Like a Lent devotional or daily reading plan.">
 <meta name="description" content="A simple rhythm of daily prayer and one fast, from January 18 to Easter Sunday, March 28, 2027.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
@@ -60,7 +60,7 @@ nav{display:flex;flex-wrap:wrap;margin-inline:-10px}nav a{display:flex;align-ite
 </style>
 <header><div class="w">
   <a class="brand" href="#today"><img src="logo.png" alt="" width="37" height="44"><span>70 Days<small>Narrative Church</small></span></a>
-  <nav aria-label="Main"><a href="#today">Today</a><a href="#why">Why</a><a href="#weeks">The 10 weeks</a><a href="#fast">The fast</a></nav>
+  <nav aria-label="Main"><a href="#today">Today</a><a href="#why">Why</a><a href="#weeks">The 10 weeks</a><a href="#fast">The fast</a><a href="#progress">My progress</a></nav>
 </div></header>
 <main>
 <section class="hero" id="today" aria-live="polite">
@@ -132,12 +132,14 @@ details[open]>summary::after{content:"\2013"!important}
     </div>
     <div class="part"><h3>Scripture</h3><p class="ref"><a id="scr" href="#today"></a></p><p class="s" id="scrnote"></p></div>
     <div class="part"><h3 id="ct"></h3><p class="learn" id="cq"></p><p class="pr" id="ca"></p></div>
+    <label class="tick" for="t-m"><input type="checkbox" id="t-m" data-k="m"><span>I prayed this morning</span></label>
   </div>
   <div>
     <h2>10:02 a.m.</h2>
     <div class="part"><h3>The 10:02 prayer</h3>
       <p class="pr">And he said to them, &ldquo;The harvest is plentiful, but the laborers are few. Therefore pray earnestly to the Lord of the harvest to send out laborers into his harvest.&rdquo;</p>
       <p class="s">Luke 10:2 (ESV). Set an alarm. When it goes off, stop and ask the Lord to send out workers, and to send you.</p></div>
+    <label class="tick" for="t-t"><input type="checkbox" id="t-t" data-k="t"><span>I prayed at 10:02</span></label>
     <h2 style="margin-top:44px">Evening</h2>
     <div class="part"><p class="ask">Where did you see Jesus at work today?</p></div>
     <div class="part"><h3>Confess and receive forgiveness</h3>
@@ -145,6 +147,66 @@ details[open]>summary::after{content:"\2013"!important}
     <div class="part"><h3>Luther's Evening Prayer</h3>
       <p class="pr">I thank You, my heavenly Father, through Jesus Christ, Your dear Son, that You have graciously kept me this day; and I pray You to forgive me all my sins where I have done wrong, and graciously keep me this night. For into Your hands I commend myself, my body and soul, and all things. Let Your holy angel be with me, that the evil foe may have no power over me. Amen.</p>
       <p class="s">Then go to sleep promptly and cheerfully.</p></div>
+    <label class="tick" for="t-e"><input type="checkbox" id="t-e" data-k="e"><span>I prayed this evening</span></label>
+    <label class="tick" for="t-f"><input type="checkbox" id="t-f" data-k="f"><span>I kept my fast</span></label>
+    <p class="s" id="ticknote" style="margin-top:12px"></p>
+  </div>
+</div></section>
+
+<style>
+.tick{display:flex;align-items:center;gap:14px;min-height:56px;margin-top:22px;padding:8px 16px;border:1.5px solid var(--slate);border-radius:4px;font-weight:600;font-size:17px;color:var(--slate);cursor:pointer}
+.tick+.tick{margin-top:10px}.tick:hover{background:var(--sand)}
+.tick input{flex:none;appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:2px solid currentColor;border-radius:4px;display:grid;place-items:center;cursor:pointer}
+.tick input:checked::after{content:"";width:7px;height:13px;margin-top:-3px;border:solid var(--slate);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.tick:has(input:checked){background:var(--slate);color:var(--sand)}.tick input:checked{background:var(--sand);border-color:var(--sand)}
+.tick:has(input:disabled){opacity:.45;cursor:default}
+#squares{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:20px;max-width:460px}
+#squares a{position:relative;display:grid;place-items:center;min-height:44px;border-radius:4px;border:1.5px solid var(--line);font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:linear-gradient(to top,#f0c39a var(--p),#fffcf6 var(--p))}
+#squares a.all{background:var(--slate);border-color:var(--slate);color:var(--sand)}
+#squares a.now{outline:3px solid var(--ember);outline-offset:1px}
+#squares a.kept::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:#c9693b}
+#total{font-size:20px;font-weight:600;margin-top:12px;line-height:1.35}
+#acct{border-top:3px solid var(--slate);padding-top:20px}
+#acct form{display:grid;gap:6px;margin-top:16px}#acct label{font-weight:600;font-size:15px;margin-top:6px}
+#acct input{min-height:48px;padding:0 12px;border:1.5px solid var(--slate);border-radius:4px;background:#fffcf6;font-size:16px;width:100%}
+#acct [hidden]{display:none!important}
+.txt{border:0;background:none;padding:0 2px;min-height:44px;font-weight:600;color:var(--slate);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+#msg{margin-top:12px;font-weight:600}#msg.bad{color:#96301c}
+</style>
+<section id="progress" class="band"><div class="w cols">
+  <div><h2>My 70 days</h2>
+    <p id="total"></p>
+    <p class="s" style="margin-top:6px">Each square fills as you pray morning, 10:02 and evening. A dot means you kept your fast. Missed a day? Start again today.</p>
+    <div id="squares"></div></div>
+  <div id="acct">
+    <div id="out">
+      <h3 id="ahead">Keep your progress on every device</h3>
+      <p class="s" style="margin-top:8px">You don't need an account. Without one, your progress stays on this device. With one, it follows you to your phone, tablet and computer.</p>
+      <button class="b on" id="open" type="button" style="margin-top:16px">Sign in or create an account</button>
+      <form id="form" hidden novalidate>
+        <label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" required>
+        <div id="pwrow"><label for="pw" style="display:block;margin-bottom:6px">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+        <button class="b on" id="go" style="margin-top:12px">Sign in</button>
+        <button class="txt" id="swap" type="button">New here? Create an account</button>
+        <button class="txt" id="reset" type="button">Forgot your password?</button>
+        <p class="s">Accounts are for adults. Kids can take part on a parent's account.</p>
+      </form>
+    </div>
+    <div id="in" hidden>
+      <h3>You're signed in</h3>
+      <p style="margin-top:8px;overflow-wrap:anywhere" id="who"></p>
+      <p class="s" style="margin-top:8px" id="sync"></p>
+      <button class="b" id="leave" type="button" style="margin-top:16px">Sign out</button>
+      <button class="txt" id="del" type="button" style="display:block;margin-top:8px">Delete my account</button>
+      <form id="delform" hidden novalidate>
+        <p>This permanently deletes your account, progress and fast. Enter your password to confirm.</p>
+        <label for="delpw">Password</label><input id="delpw" type="password" autocomplete="current-password" required>
+        <button class="b" style="margin-top:10px;border-color:#96301c;color:#96301c">Delete everything</button>
+        <button class="txt" id="keep" type="button">Keep my account</button>
+      </form>
+    </div>
+    <p id="msg" role="status"></p>
+    <p class="s" id="privacy" style="margin-top:16px">Other people using this site can't see your progress or your fast. If you sign in, they're stored with your account, and the church staff member who runs the site could see them.</p>
   </div>
 </div></section>
 
@@ -181,7 +243,7 @@ details[open]>summary::after{content:"\2013"!important}
     <label for="mine">For these 70 days, I'm fasting from</label>
     <div class="in"><input id="mine" maxlength="60" autocomplete="off" placeholder="Type one thing"></div>
     <div class="in" id="ideas"></div>
-    <p id="saved" style="margin-top:14px;font-size:14px" role="status">Saved only on this device. No one else can see it.</p>
+    <p id="saved" style="margin-top:14px;font-size:14px" role="status">Saved only on this device.</p>
   </div>
   <div>
     <h3>Not everyone should fast from food</h3>
@@ -203,7 +265,8 @@ details[open]>summary::after{content:"\2013"!important}
 {
 const $=i=>document.getElementById(i),DAY=864e5,start=new Date(2027,0,18);
 const dateOf=n=>new Date(2027,0,17+n);
-const real=()=>{const t=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-start)/DAY)+1};
+const pretend=+new URLSearchParams(location.search).get('today'); // testing: ?today=24 acts as if it's Day 24
+const real=()=>{if(pretend)return pretend;const t=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-start)/DAY)+1};
 const clamp=n=>Math.min(70,Math.max(1,n));
 const fmt=(d,o)=>d.toLocaleDateString('en-US',o),short={month:'short',day:'numeric'};
 const bible=r=>'https://www.biblegateway.com/passage/?version=ESV&search='+encodeURIComponent(r.replace(/–/g,'-'));
@@ -232,6 +295,7 @@ function show(n){
   $('sun').setAttribute('transform',`translate(0 ${390-230*k})`);
   document.querySelectorAll('.days a').forEach(a=>+a.dataset.n===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
   document.querySelectorAll('#list details').forEach((e,i)=>{e.classList.toggle('cur',i+1===w);if(i+1===w)e.open=true});
+  dispatchEvent(new Event('daychange'));
 }
 const route=first=>{const m=/^#day-(\d+)$/.exec(location.hash);if(m){show(+m[1]);if(!first)$('today').scrollIntoView()}else if(first||!location.hash||location.hash==='#today')show(real())};
 const go=n=>{history.replaceState(null,'','#day-'+n);show(n)};
@@ -239,16 +303,11 @@ $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('now').onclick
 addEventListener('hashchange',()=>route());
 document.addEventListener('visibilitychange',()=>{const t=real();if(!document.hidden&&t!==seen){if(cur===clamp(seen))go(clamp(t));seen=t}});
 
-const KEY='70days-fast',box=$('mine');
-const save=()=>{let ok=true;try{localStorage.setItem(KEY,box.value.trim())}catch(e){ok=false}
-  $('saved').textContent=ok?'Saved only on this device. No one else can see it.':"This browser won't save your choice, so write it down somewhere you'll see it.";
-  document.querySelectorAll('#ideas button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===box.value.trim()))};
-$('ideas').innerHTML=['Social media','Sweets','Alcohol','Shopping','TV and streaming'].map(x=>`<button class="b" type="button">${x}</button>`).join('');
-$('ideas').onclick=e=>{const b=e.target.closest('button');if(b){box.value=b.textContent;save()}};
-try{box.value=localStorage.getItem(KEY)||''}catch(e){}
-box.oninput=save;
+window.SITE={real,dateOf,fmt,get day(){return cur}};
 route(true);
 }
 </script>
+<script src="firebase-config.js"></script>
+<script src="track.js"></script>
 </body>
 </html>

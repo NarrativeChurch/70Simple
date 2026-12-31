@@ -8,6 +8,19 @@ There is no build step. Edit a file, commit, and GitHub Pages updates the site.
 - `index.html`: the page, its styles, the prayers and the fasting guidance
 - `share.png`: the picture shown in link previews
 - `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (Android), `manifest.json`: the home screen icon
+- `track.js`: check-offs, progress, and sign-in
+- `firebase-config.js`: the Firebase settings (project `simple-8a276`). Set it to `null` to turn sign-in off.
+- `firestore.rules`: paste into Firebase console, Firestore Database, Rules
+
+## Sign-in (Firebase)
+
+Sign-in is optional. Signed out, progress stays on the device. Signed in, each person has one record, `users/{uid}`, that only they can read or change through the site.
+
+1. Authentication, Sign-in method: enable Email/Password.
+2. Authentication, Settings, Authorized domains: add `narrativechurch.github.io`.
+3. Firestore Database: create a database (production mode, a US location), then publish `firestore.rules`.
+
+To test before January 18, add `?today=24` to the address to act as if it is Day 24. Check-offs made this way are really saved.
 
 ## Address
 
