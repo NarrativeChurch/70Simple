@@ -11,6 +11,8 @@ There is no build step. Edit a file, commit, and GitHub Pages updates the site.
 - `site.css`: colors and styles for every page
 - `site.js`: dates, the day's readings and the picture
 
+When you change any `.js` file or `site.css`, raise the number after `?v=` in all five pages (for example `?v=2` to `?v=3`). That makes phones load the new version right away instead of a saved copy.
+
 The menu and footer are repeated in all five pages, so change them in each one.
 
 - `share.png`: the picture shown in link previews
