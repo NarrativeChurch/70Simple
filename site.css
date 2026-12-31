@@ -46,7 +46,7 @@ summary::-webkit-details-marker{display:none}
 #day summary::after,#list summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400;padding-left:12px}
 details[open]>summary::after{content:"\2013"!important}
 #day details p{padding-bottom:14px}
-.ask{font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.25;color:var(--ember)}
+.asks{list-style:none;margin:0;padding:0;font-size:clamp(20px,2.4vw,25px);font-weight:700;line-height:1.3;color:var(--ember)}.asks li+li{margin-top:12px}
 .tick{display:flex;align-items:center;gap:14px;min-height:56px;margin-top:22px;padding:8px 16px;border:1.5px solid var(--slate);border-radius:4px;font-weight:600;font-size:17px;color:var(--slate);cursor:pointer}
 .tick+.tick{margin-top:10px}.tick:hover{background:var(--sand)}
 .tick input{flex:none;appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:2px solid currentColor;border-radius:4px;display:grid;place-items:center;cursor:pointer}
@@ -83,4 +83,4 @@ details[open]>summary::after{content:"\2013"!important}
 #fast label{font-size:20px;font-weight:700}#fast p{max-width:60ch}
 [hidden]{display:none!important}
 .one{max-width:760px;width:100%}
-.part>details:last-child{border-bottom:0}
+#day .part>details:last-child{border-bottom:0}

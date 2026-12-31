@@ -24,6 +24,7 @@ function show(n){
   const left=1-t;
   put('status',t<1?`We begin together on Monday, January 18, ${left===1?'tomorrow':left+' days from now'}.`:t>70?'Christ is risen! The 70 days are complete, and every day is still here to pray again.':'Pray each day. Fast from one thing. Walk with us to Easter Sunday, March 28.');
   put('scr',d[0]);if($('scr'))$('scr').href=bible(d[0]);if($('back'))$('back').hidden=cur===clamp(t);
+  put('psalm',PSALMS[cur-1]);if($('psalm'))$('psalm').href=bible(PSALMS[cur-1]);
   put('scrnote',sun?"Today's Gospel. Worship with your church family.":'Read it in your Bible, or tap to open it in the ESV.');
   put('ct',(sun&&cur<70?'':'Small Catechism: ')+d[1]);put('cq',d[2]);put('ca',d[3]||'');
   if($('walk')){

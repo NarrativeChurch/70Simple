@@ -85,3 +85,16 @@ const DAYS=[
 ["Mark 15:42–47","That I may be His own","in order that I may be His own, and live under Him in His kingdom and serve Him in everlasting righteousness, innocence, and blessedness",""],
 ["Mark 16:1–8","He is risen","just as He is risen from the dead, lives and reigns to all eternity. This is most certainly true.","Alleluia! Christ is risen. He is risen indeed. Alleluia!"]
 ];
+// Evening Psalms, one for each day, from Intentional Wilderness. Each row is a week.
+const PSALMS=[
+"Psalm 19","Psalm 119:97–104","Psalm 4","Psalm 119:105–112","Psalm 81","Psalm 115","Psalm 92",
+"Psalm 8","Psalm 15","Psalm 20","Psalm 95","Psalm 27","Psalm 62","Psalm 84",
+"Psalm 128","Psalm 127","Psalm 112","Psalm 72","Psalm 133","Psalm 101","Psalm 146",
+"Psalm 37:1–11","Psalm 41","Psalm 130","Psalm 119:9–16","Psalm 49","Psalm 82","Psalm 121",
+"Psalm 12","Psalm 141","Psalm 34","Psalm 73","Psalm 119:33–40","Psalm 143","Psalm 25",
+"Psalm 104","Psalm 139","Psalm 110","Psalm 87","Psalm 48","Psalm 17","Psalm 123",
+"Psalm 142","Psalm 65","Psalm 28","Psalm 99","Psalm 96","Psalm 40","Psalm 122",
+"Psalm 147","Psalm 67","Psalm 103","Psalm 85","Psalm 31:1–8","Psalm 46","Psalm 43",
+"Psalm 29","Psalm 42","Psalm 66","Psalm 71","Psalm 30","Psalm 36","Psalm 24",
+"Psalm 23","Psalm 111","Psalm 55","Psalm 116","Psalm 22","Psalm 16","Psalm 118"
+];
