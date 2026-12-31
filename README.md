@@ -7,13 +7,14 @@ There is no build step. Edit a file, commit, and GitHub Pages updates the site.
 - `index.html`: home, with the picture and "Why 70 days?"
 - `today.html`: the day's prayers, Scripture, catechism and check-offs. `today.html#day-24` opens any day.
 - `weeks.html`, `fast.html`, `progress.html`: all 70 days, the fast, and progress with sign-in
+- `families.html`, `families.js`: For Families, with Read, Pray, Sing for each Monday, Wednesday and Friday, plus Easter Sunday
 - `days.js`: the week titles and all 70 days (Scripture, catechism title, words to learn, the rest of the text), plus the evening Psalms
 - `site.css`: colors and styles for every page
 - `site.js`: dates, the day's readings and the picture
 
-When you change any `.js` file or `site.css`, raise the number after `?v=` in all five pages (for example `?v=2` to `?v=3`). That makes phones load the new version right away instead of a saved copy.
+When you change any `.js` file or `site.css`, raise the number after `?v=` in all six pages (for example `?v=2` to `?v=3`). That makes phones load the new version right away instead of a saved copy.
 
-The menu and footer are repeated in all five pages, so change them in each one.
+The menu and footer are repeated in all six pages, so change them in each one.
 
 - `share.png`: the picture shown in link previews
 - `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (Android), `manifest.json`: the home screen icon

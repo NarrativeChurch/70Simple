@@ -84,3 +84,13 @@ details[open]>summary::after{content:"\2013"!important}
 [hidden]{display:none!important}
 .one{max-width:760px;width:100%}
 #day .part>details:last-child{border-bottom:0}
+/* For Families */
+.fam{padding-block:clamp(30px,4vw,48px)}.fam h2{font-size:clamp(34px,5vw,46px);margin-bottom:12px}
+.fam .big{font-size:clamp(21px,2.8vw,26px);font-weight:600;line-height:1.45}.fam .s{margin:6px 0 0}
+.talk{font-size:19px;line-height:1.5;margin-top:18px}.lines{font-size:19px;line-height:1.65;margin-top:12px}.lines span{display:block}
+.fw{padding:14px 0;border-top:1px solid var(--line)}.fw p{font-weight:600}.fw p span{color:var(--ember);margin-right:6px}
+.fw div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fw a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--slate);border-radius:4px;font-weight:600;text-decoration:none}.fw a small{font-weight:400;font-size:14px}
+.fw a:hover{background:var(--deep)}.fw a[aria-current]{background:var(--slate);color:var(--sand)}
+@media(max-width:520px){nav{display:grid;grid-template-columns:repeat(3,auto);width:calc(100% + 20px);justify-content:space-between}}
+@media(max-width:440px){.fw div{gap:6px}.fw a{padding:0 8px;gap:5px;font-size:15px}.fw a small{font-size:13px}}
