@@ -4,8 +4,15 @@ A simple 70-day walk to Easter for the whole congregation of [Narrative Church](
 
 There is no build step. Edit a file, commit, and GitHub Pages updates the site.
 
+- `index.html`: home, with the picture and "Why 70 days?"
+- `today.html`: the day's prayers, Scripture, catechism and check-offs. `today.html#day-24` opens any day.
+- `weeks.html`, `fast.html`, `progress.html`: all 70 days, the fast, and progress with sign-in
 - `days.js`: the week titles and all 70 days (Scripture, catechism title, words to learn, the rest of the text)
-- `index.html`: the page, its styles, the prayers and the fasting guidance
+- `site.css`: colors and styles for every page
+- `site.js`: dates, the day's readings and the picture
+
+The menu and footer are repeated in all five pages, so change them in each one.
+
 - `share.png`: the picture shown in link previews
 - `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (Android), `manifest.json`: the home screen icon
 - `track.js`: check-offs, progress, and sign-in
@@ -20,11 +27,11 @@ Sign-in is optional. Signed out, progress stays on the device. Signed in, each p
 2. Authentication, Settings, Authorized domains: add `narrativechurch.github.io`.
 3. Firestore Database: create a database (production mode, a US location), then publish `firestore.rules`.
 
-To test before January 18, add `?today=24` to the address to act as if it is Day 24. Check-offs made this way are really saved.
+To test before January 18, add `?today=24` to any page address to act as if it is Day 24 until you close the tab. Check-offs made this way are really saved.
 
 ## Address
 
-Hosted at https://narrativechurch.github.io/70Simple/, with www.narrative.church/70simple forwarding to it. If the hosted address changes, update `og:url`, `og:image` and `twitter:image` near the top of `index.html`.
+Hosted at https://narrativechurch.github.io/70Simple/, with www.narrative.church/70simple forwarding to it. If the hosted address changes, update `og:url`, `og:image` and `twitter:image` near the top of each page.
 
 ## Credits
 
