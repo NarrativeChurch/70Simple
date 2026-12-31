@@ -49,4 +49,6 @@ const route=()=>show(onToday&&asked()||real());
 addEventListener('hashchange',()=>{route();if(onToday)scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{const t=real();if(!document.hidden&&t!==seen){seen=t;if(!asked())route()}});
 route();
+// Links to other websites open in a new tab. Links between our own pages stay in this one.
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^https?:$/.test(a.protocol)&&a.host!==location.host){a.target='_blank';a.rel='noopener'}},true);
 }
