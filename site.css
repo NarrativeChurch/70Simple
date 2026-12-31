@@ -116,3 +116,5 @@ details[open]>summary::after{content:"\2013"!important}
 #fun>section:last-of-type{background:#d3f2dc}#fun .fam a{color:#1d3a78}#trail a:nth-of-type(5n+1){--c:#ff6f59}#trail a:nth-of-type(5n+2){--c:#ffb21e}#trail a:nth-of-type(5n+3){--c:#35b56a}#trail a:nth-of-type(5n+4){--c:#2f9be0}#trail a:nth-of-type(5n+5){--c:#9a5bd6}
 #fvid{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin:14px 0 4px;padding:0 24px;border-radius:26px;background:#ffd34d;color:#1e2830!important;font:600 20px Fredoka,Montserrat,sans-serif;text-decoration:none}#fvid:hover{background:#ffe48a}#fvid svg{width:24px;fill:#c22f68}
 #fplayer{margin-top:14px}#fplayer iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#1d2766}#fplayer a{display:inline-flex;align-items:center;min-height:44px;color:#fff!important}
+.lines span:empty{height:16px}
+.sing .lines+.s{margin-top:18px}
