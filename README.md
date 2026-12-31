@@ -7,7 +7,7 @@ There is no build step. Edit a file, commit, and GitHub Pages updates the site.
 - `days.js`: the week titles and all 70 days (Scripture, catechism title, words to learn, the rest of the text)
 - `index.html`: the page, its styles, the prayers and the fasting guidance
 - `share.png`: the picture shown in link previews
-- `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.json`: the home screen icon
+- `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (Android), `manifest.json`: the home screen icon
 
 ## Address
 
