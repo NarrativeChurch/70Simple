@@ -102,7 +102,7 @@ $('done').onclick=()=>{
   draw();
 };
 function party(){
-  const p=$('party');p.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${Math.round(Math.random()*340-170)}px;--y:${-Math.round(70+Math.random()*150)}px;--r:${Math.round(Math.random()*720)}deg;background:${['#ffc928','#ff6f59','#35b56a','#2f9be0','#9a5bd6'][i%5]}"></i>`).join('');
+  const p=$('party');p.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${Math.round(Math.random()*340-170)}px;--y:${-Math.round(70+Math.random()*150)}px;--r:${Math.round(Math.random()*720)}deg;background:${['#e5a150','#a04a29','#6b2117','#8e9375','#b98352'][i%5]}"></i>`).join('');
   setTimeout(()=>p.replaceChildren(),1500);
 }
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
