@@ -3,8 +3,9 @@
    never add its text or pictures.
    FAMILY has one entry per week: the song, a YouTube video id if there is one, then a day for Mon, Wed and Fri:
    [story title, its page in the book, Bible passage, question, prayer].
-   Every song here was published before 1929, so its words may be printed. "" starts a new verse.
-   Print only the old hymn text: a recording's new lines or choruses belong to its artist. */
+   Songs with words here were published before 1929, so the words may be printed. "" starts a new verse.
+   Print only the old hymn text: a recording's new lines or choruses belong to its artist.
+   A newer song (Shepherd) gets no words here, only `by` and `words`, a link to its lyrics page. */
 const FAMILY=[
 {song:["This Is My Father's World",["This is my Father's world,","And to my listening ears","All nature sings, and round me rings","The music of the spheres.","This is my Father's world:","I rest me in the thought","Of rocks and trees, of skies and seas;","His hand the wonders wrought.","","This is my Father's world,","The birds their carols raise,","The morning light, the lily white,","Declare their Maker's praise.","This is my Father's world:","He shines in all that's fair;","In the rustling grass I hear Him pass;","He speaks to me everywhere.","","This is my Father's world,","O let me ne'er forget","That though the wrong seems oft so strong,","God is the Ruler yet.","This is my Father's world:","The battle is not done;","Jesus who died shall be satisfied,","And earth and heaven be one."]],video:"LeJw_Lm9ohY",days:[
  ["The Story and the Song",12,"Psalm 19:1–4","How does the sky tell us about God?",["Dear God,","the whole sky sings about You.","Help us listen.","Amen."]],
@@ -18,7 +19,7 @@ const FAMILY=[
  ["The Forgiving Prince",76,"Genesis 50:15–21","How did Joseph treat his brothers?",["Dear God,","You can use bad things for good.","Help us forgive.","Amen."]],
  ["God to the Rescue!",84,"Exodus 3:1–10","What did God say He saw and heard?",["Dear God,","You hear us when we cry.","You come to rescue us.","Amen."]],
  ["God Makes a Way",92,"Exodus 14:21–31","What did God do when there was no way out?",["Dear God,","when we are stuck,","You make a way.","Amen."]]]},
-{song:["Savior, Like a Shepherd Lead Us",["Savior, like a shepherd lead us,","Much we need Thy tender care;","In Thy pleasant pastures feed us,","For our use Thy folds prepare."]],days:[
+{song:["Shepherd",[]],by:"CityAlight",words:"https://cityalight.com/song/shepherd/",video:"xMxfBbr2FTM",days:[
  ["Ten Ways to be Perfect",100,"Exodus 20:1–17","Why does God give us His commandments?",["Dear Father,","we can't be perfect.","Thank You that Jesus is.","Amen."]],
  ["The Young Hero and the Horrible Giant",122,"1 Samuel 17:41–50","Why wasn't David afraid of the giant?",["Dear God,","You are bigger","than anything that scares us.","Amen."]],
  ["The Good Shepherd",130,"Psalm 23","How does a shepherd take care of his sheep?",["Dear Jesus,","You are our Good Shepherd.","Stay close to us.","Amen."]]]},
@@ -50,7 +51,7 @@ const FAMILY=[
 const EASTER={song:["Jesus Christ Is Risen Today",["Jesus Christ is risen today, Alleluia!","Our triumphant holy day, Alleluia!","Who did once upon the cross, Alleluia!","Suffer to redeem our loss. Alleluia!"]],day:["God's Wonderful Surprise",310,"Matthew 28:1–10","What did the angel say?",["Dear Jesus,","You are alive!","Alleluia!","Amen."]]};
 {
 const $=i=>document.getElementById(i),KEY='70days-family';
-const list=[];FAMILY.forEach((f,w)=>f.days.forEach((d,i)=>list.push({n:w*7+1+i*2,w,d,song:f.song,video:f.video})));
+const list=[];FAMILY.forEach((f,w)=>f.days.forEach((d,i)=>list.push({n:w*7+1+i*2,w,d,song:f.song,video:f.video,by:f.by,words:f.words})));
 list.push({n:70,w:9,d:EASTER.day,song:EASTER.song});
 const bible=r=>'https://www.biblegateway.com/passage/?version=ESV&search='+encodeURIComponent(r.replace(/–/g,'-'));
 // Today's page, or the next one coming up on the days between.
@@ -88,7 +89,7 @@ function draw(){
   $('fback').hidden=x===up;now=x;
   $('fstory').textContent=x.d[0];$('fpage').textContent='Page '+x.d[1];$('fref').textContent=x.d[2];$('fref').href=bible(x.d[2]);$('fask').textContent=x.d[3];
   const lines=(el,a)=>{el.replaceChildren(...a.map(t=>Object.assign(document.createElement('span'),{textContent:t})))};
-  lines($('fpray'),x.d[4]);$('fsong').textContent=x.song[0];if($('fvid').dataset.id!==(x.video||''))setVideo(x);lines($('fwords'),x.song[1]);
+  lines($('fpray'),x.d[4]);$('fsong').textContent=x.song[0];if($('fvid').dataset.id!==(x.video||''))setVideo(x);lines($('fwords'),x.song[1]);$('fwords').hidden=!!x.words;$('flyrics').hidden=!x.words;if(x.words){$('flyrics').firstElementChild.href=x.words;$('flyrics').firstElementChild.textContent='Read the words on '+x.by+"'s page"}
   const got=!!stars[x.n],early=x.n>SITE.real(),n=list.filter(y=>stars[y.n]).length;
   $('done').disabled=early;$('done').setAttribute('aria-pressed',got);$('donetext').textContent=got?'We did it!':'We read, prayed and sang!';
   $('starnote').textContent=early?`Come back ${say(x)} to add your star.`:got?'Your star is on the trail. Tap again to take it off.':'Tap to put a star on your trail.';

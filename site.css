@@ -118,3 +118,4 @@ details[open]>summary::after{content:"\2013"!important}
 #fplayer{margin-top:14px}#fplayer iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#1d2766}#fplayer a{display:inline-flex;align-items:center;min-height:44px;color:#fff!important}
 .lines span:empty{height:16px}
 .sing .lines+.s{margin-top:18px}
+#flyrics a{color:#ffd34d;font-weight:600}
