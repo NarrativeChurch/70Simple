@@ -119,3 +119,9 @@ details[open]>summary::after{content:"\2013"!important}
 .lines span:empty{height:16px}
 .sing .lines+.s{margin-top:18px}
 #fun #flyrics a{color:#f2bd7c;font-weight:600}
+/* The For Families button in the menu: a lamb that peeks up and hops */
+nav .kids{gap:7px;margin-left:8px;padding:0 16px 0 10px;border-radius:22px;background:#e5a150;color:#5a1a10;font:600 17px Fredoka,"Arial Rounded MT Bold",Montserrat,sans-serif;white-space:nowrap;transition:transform .2s,background .2s}
+nav .kids:hover,nav .kids[aria-current]{text-decoration:none}nav .kids:hover{background:#f2bd7c;transform:rotate(-2deg) scale(1.04)}
+nav .kids[aria-current]{background:#6b2117;color:#fffcf6}nav .kids svg{width:32px;flex:none;animation:lamb 5s ease-in-out infinite}nav .kids:hover svg{animation-duration:.9s}
+@keyframes lamb{0%,70%,100%{transform:none}78%{transform:translateY(-5px) rotate(-8deg)}86%{transform:none}92%{transform:translateY(-3px) rotate(8deg)}}
+@media(max-width:520px){nav{align-items:center}nav .kids{margin-left:0;padding:0 12px 0 7px;font-size:16px}nav .kids svg{width:27px}}
