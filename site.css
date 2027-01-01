@@ -87,11 +87,11 @@ details[open]>summary::after{content:"\2013"!important}
 @media(max-width:520px){nav{display:grid;grid-template-columns:repeat(3,auto);width:calc(100% + 20px);justify-content:space-between}}
 /* For Families */
 #fun h1,#fun h2,#fun .big,#fun #done,#trail a{font-family:Fredoka,"Arial Rounded MT Bold",Montserrat,sans-serif;letter-spacing:0}
-.fhero{background:#d6f7fe;position:relative;overflow:hidden}.fhero .w{padding-top:clamp(24px,4vw,64px)}
-#fdate{font-weight:700;color:#7a1f45}.fhero h1{font-size:clamp(46px,8vw,84px);font-weight:600;line-height:1;margin:6px 0 12px;color:#1d3a78}
-.fhero .lead{font-size:18px;max-width:25em}.fhero .b{margin-top:16px;background:#fff}
-#fpic{display:block;width:min(78vw,340px);height:auto;margin:4px 0 0 auto}
-@media(min-width:680px){.fhero{min-height:clamp(330px,42vw,500px)}.fhero .w{padding-block:clamp(36px,6vw,88px)}.fhero .w>*{max-width:54%}#fpic{position:absolute;right:0;bottom:0;height:94%;width:auto;margin:0}}
+.fhero{background:#eadbc4;position:relative;overflow:hidden}.fhero .w{padding-block:clamp(28px,5vw,48px) 20px}
+#fdate{font-weight:700;color:#8a3a17}.fhero h1{font-size:clamp(46px,12vw,76px);font-weight:600;line-height:1;margin:6px 0 12px;color:#6b2117}
+.fhero .lead{font-size:18px;max-width:25em}.fhero .b{margin-top:16px;background:#fffcf6}
+#fpic{display:block;width:100%;height:auto;aspect-ratio:10/9;object-fit:cover;object-position:6% 0}
+@media(min-width:860px){#fpic{aspect-ratio:16/9;max-height:800px;object-position:0 15%}.fhero .w{position:absolute;z-index:1;left:62.5%;right:3%;top:50%;transform:translateY(-50%);width:auto;max-width:440px;margin:0;padding:0}.fhero h1{font-size:clamp(50px,6vw,84px)}}
 .fam{padding-block:clamp(30px,4vw,52px)}.fam h2{font-size:clamp(38px,6vw,54px);font-weight:600;line-height:1.05}
 .ttl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}.pic{width:clamp(110px,20vw,160px);flex:none}
 .fam .big{font-size:clamp(22px,3vw,28px);font-weight:500;line-height:1.4}.fam .s{color:inherit;margin:6px auto 0 0}.fam[style*=center] .s{margin-inline:auto}
